@@ -1,37 +1,23 @@
 import React, { Component } from 'react'
-import { Text, StyleSheet, View } from 'react-native'
+import { Text, View } from 'react-native'
 import {Link} from 'expo-router'
+import { useColorScheme } from 'react-native';
+import { Colors } from '../constants/color';
 
 export default class about extends Component {
+  
   render() {
+ const colorScheme = useColorScheme();
+  const theme = Colors[colorScheme] ?? Colors.light;
     return (
-      <View style={styles.container}>
-        <Text style={styles.title}> About Page </Text>
+      <View style={{ backgroundColor: theme.background, flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+        <Text style={{ fontSize: 20, fontWeight: 'bold', color: theme.text }}> About Page </Text>
 
-       <Link href="/" style={styles.link}>
+       <Link href="/" style={{ fontSize: 16, color: theme.link, marginVertical: 10, borderBottomWidth: 1 }}>
             <Text>Go to Home Page</Text>
         </Link>
       </View>
-
-
     )
   }
 }
 
-const styles = StyleSheet.create({
-    container:{
-        flex:1,
-        justifyContent:'center',
-        alignItems:'center'
-    },
-    title:{
-        fontSize:20,
-        fontWeight: 'bold'
-    },
-    link:{
-        fontSize:16,
-        color: 'blue',
-        marginVertical: 10,
-        borderBottomWidth:1
-    }
-})
